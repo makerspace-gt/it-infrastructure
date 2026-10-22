@@ -1,9 +1,12 @@
 ---
+# Fresh cloud images have empty package lists with a recent mtime, cache_valid_time would skip the update
+- name: Update package lists
+  ansible.builtin.apt:
+    update_cache: true
+
 - name: Install base packages
   ansible.builtin.apt:
     name: "{{ base_packages }}"
-    # Fresh cloud images have empty package lists with a recent mtime, cache_valid_time would skip the update
-    update_cache: true
 
 - name: Set hostname
   ansible.builtin.hostname:

@@ -69,18 +69,18 @@ overview *sections:
 
 # First run of the base role as root, before admin accounts exist
 [group('ansible')]
-bootstrap limit="all":
-    cd ansible && ansible-playbook site.yml -u root --limit {{ limit }}
+bootstrap limit="all" *args:
+    cd ansible && ansible-playbook site.yml -u root --limit {{ limit }} {{ args }}
 
 # Run the playbook with your own admin account
 [group('ansible')]
-deploy user limit="all":
-    cd ansible && ansible-playbook site.yml -u {{ user }} --limit {{ limit }}
+deploy user limit="all" *args:
+    cd ansible && ansible-playbook site.yml -u {{ user }} --limit {{ limit }} {{ args }}
 
 # Dry run of the playbook with diff
 [group('ansible')]
-check user limit="all":
-    cd ansible && ansible-playbook site.yml -u {{ user }} --limit {{ limit }} --check --diff
+check user limit="all" *args:
+    cd ansible && ansible-playbook site.yml -u {{ user }} --limit {{ limit }} --check --diff {{ args }}
 
 # Format OpenTofu files
 [group('lint')]
