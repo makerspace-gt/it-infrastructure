@@ -43,7 +43,8 @@ Vorschlag für die Zuordnung:
 | Vaultwarden | vault | Proxy ohne Anmeldung am Proxy, weil die Apps von Bitwarden keine Anmeldung per OIDC vor dem Dienst können. Die Verwaltung unter /admin sperrt der Proxy | Anmeldung über authentik und zusätzlich lokal, laut [Konfiguration](https://github.com/dani-garcia/vaultwarden/blob/main/.env.template) mit `SSO_ENABLED=true` und `SSO_ONLY=false`. Neue Konten nur per Einladung, Zwei-Faktor-Anmeldung für lokale Anmeldung als Pflicht |
 | Forgejo | git | Proxy ohne Anmeldung am Proxy, damit öffentliche Repos lesbar bleiben und Git über HTTPS funktioniert | Anmeldung in Forgejo über authentik |
 | Uptime Kuma | status | Proxy, die Statusseite ohne Anmeldung, die Verwaltung mit authentik | authentik |
-| n8n, Arcane, Dependency-Track, Beszel | | Nur per VPN | authentik, wo möglich |
+| n8n | n8n | Proxy, öffentlich, damit Zammad und andere Dienste Webhooks schicken können. Seit Dezember 2026 vorgezogen auf unseven, zieht mit Zammad auf die Helpdesk-VM um | Benutzerverwaltung von n8n, später authentik |
+| Arcane, Dependency-Track, Beszel | | Nur per VPN | authentik, wo möglich |
 | LanguageTool | | Nur per VPN, weil die Browser-Erweiterung keine Anmeldung per OIDC kann | |
 | Ollama | | Nur per VPN für die Helpdesk-VM und Open WebUI | |
 | SSH | | Direkt mit Schlüssel | |
@@ -260,7 +261,7 @@ Für [MANUEL](https://github.com/makerspace-gt/MANUEL/blob/main/PLAN.md) muss bi
 | Stufe | Zeitraum | Inhalt | Aufwand |
 |---|---|---|---|
 | 1 | bis 31.12.2026 | Zugangs-VM mit authentik, NetBird und Vaultwarden, Helpdesk-VM mit Zammad und Umzug der Tickets, Gestaltungsvorlage und Startseite in authentik | 20 bis 30 Stunden |
-| 2 | Januar bis März 2027 | n8n auf der Helpdesk-VM, Monitoring-VM mit Uptime Kuma, Beszel und signal-cli-rest-api, Verzeichnis von Verarbeitungstätigkeiten, Löschkonzept und Datenschutzhinweise für Zammad und MANUEL | 20 bis 30 Stunden |
+| 2 | Januar bis März 2027 | n8n auf der Helpdesk-VM, schon im Dezember 2026 auf unseven vorgezogen, Monitoring-VM mit Uptime Kuma, Beszel und signal-cli-rest-api, Verzeichnis von Verarbeitungstätigkeiten, Löschkonzept und Datenschutzhinweise für Zammad und MANUEL | 20 bis 30 Stunden |
 | 3 | ab Frühjahr 2027 | Datenschutz für alle übrigen Dienste, Verwaltungs-VM mit Forgejo, Runner, OpenTofu, Arcane und Dependency-Track, Umzug von Nextcloud, Vikunja und Discourse, Aufteilung des Wikis, Immich und LanguageTool | 70 bis 120 Stunden |
 
 Die VMs legen wir von Anfang an mit OpenTofu an, gestartet vom Rechner eines Admins mit verschlüsseltem State. Für zwei VMs ist das wenig Aufwand und erspart den späteren Import. Forgejo und der Runner übernehmen das Ausführen erst in Stufe 3.
